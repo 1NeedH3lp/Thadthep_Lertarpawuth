@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ทัตเทพ เลิศอาภาวุฒิ (ดาต้า) | Portfolio</title>
+
+    <!-- นำเข้า Google Fonts: Prompt และ Noto Sans Thai สำหรับภาษาไทยและอังกฤษที่คมชัด -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           1. ตั้งค่าสี ฟอนต์ และตัวแปรหลัก (CSS Variables)
+           ========================================== */
+        :root {
+            --color-bg: #f8f9fa;
+            --color-surface: #ffffff;
+            --color-navy: #0f172a;
+            --color-navy-light: #1e293b;
+            --color-gold: #d4af37;
+            --color-gold-hover: #b8962e;
+            --color-text: #1e293b;
+            --color-text-muted: #64748b;
+            --color-border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            --shadow-hover: 0 12px 30px rgba(15, 23, 42, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================
+           2. รีเซ็ตค่าเริ่มต้นและการตั้งค่าพื้นฐาน
+           ========================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Noto Sans Thai', 'Prompt', sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Prompt', 'Noto Sans Thai', sans-serif;
+            color: var(--color-navy);
+            line-height: 1.3;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-gold);
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--color-text-muted);
+            margin-top: 12px;
+            font-size: 1rem;
+        }
+
+        /* ==========================================
+           3. ปุ่ม (Buttons)
+           ========================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--color-navy);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-navy-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.2);
+        }
+
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: var(--color-navy);
+            font-weight: 600;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--color-gold-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border-color: var(--color-navy);
+            color: var(--color-navy);
+            background-color: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--color-navy);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ==========================================
+           4. Navbar ด้านบน (เพิ่มรูปข้างโลโก้ชื่อ)
+           ========================================== */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--color-border);
+            height: 72px;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--color-navy);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* รูปวงกลมเล็กตรงชื่อใน Navbar */
+        .nav-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-gold);
+        }
+
+        .logo span {
+            color: var(--color-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-family: 'Prompt', sans-serif;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--color-text);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-navy);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            color: var(--color-navy);
+            cursor: pointer;
+        }
+
+        /* ==========================================
+           5. Hero Section (เพิ่มรูปข้างหน้าชื่อใหญ่)
+           ========================================== */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .hero-avatar {
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 28px;
+            border: 4px solid var(--color-gold);
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+            background-color: #e2e8f0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(212, 175, 55, 0.15);
+            color: #9a7b1c;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-family: 'Prompt', sans-serif;
+        }
+
+        /* จัดวางรูปเล็กให้อยู่ข้างหน้าชื่อใหญ่ */
+        .hero-name-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .hero-name-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--color-gold);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+            flex-shrink: 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .hero h1 span {
+            color: var(--color-gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            max-width: 650px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ==========================================
+           6. About & Skills Section
+           ========================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .about-card, .skills-card {
+            background-color: var(--color-surface);
+            padding: 36px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+        }
+
+        .about-card h3, .skills-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+
+        .about-card p {
+            color: var(--color-text-muted);
+            margin-bottom: 16px;
+        }
+
+        .about-info-list {
+            list-style: none;
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--color-border);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .about-info-list strong {
+            color: var(--color-navy);
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #e2e8f0;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-navy) 0%, var(--color-gold) 100%);
+            border-radius: 50px;
+        }
+
+        .skill-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .badge {
+            background-color: #f1f5f9;
+            color: var(--color-navy);
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid var(--color-border);
+        }
+
+        /* ==========================================
+           7. Projects Grid (6 ชิ้น)
+           ========================================== */
+        .projects-section {
+            background-color: #ffffff;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .project-card {
+            background-color: var(--color-surface);
+            border-radius: var(--radius);
+            overflow: hidden;
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-gold);
+        }
+
+        .project-image-wrap {
+            overflow: hidden;
+            height: 190px;
+            background-color: #e2e8f0;
+        }
+
+        .project-image-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image-wrap img {
+            transform: scale(1.08);
+        }
+
+        .project-body {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-body h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .project-body p {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background-color: rgba(15, 23, 42, 0.06);
+            color: var(--color-navy);
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+        }
+
+        /* ==========================================
+           8. Experience & Education Timeline
+           ========================================== */
+        .timeline {
+            position: relative;
+            max-width: 820px;
+            margin: 0 auto;
+            padding-left: 32px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 8px;
+            bottom: 8px;
+            width: 3px;
+            background-color: #cbd5e1;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 36px;
+            background-color: var(--color-surface);
+            padding: 24px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--color-border);
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -32px;
+            top: 28px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background-color: var(--color-gold);
+            border: 3px solid var(--color-navy);
+        }
+
+        .timeline-date {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-navy);
+            background-color: rgba(212, 175, 55, 0.2);
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .timeline-org {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-gold-hover);
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           9. Contact Section & Footer
+           ========================================== */
+        .contact-section {
+            background-color: #ffffff;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .contact-info-card {
+            background-color: var(--color-navy);
+            color: #ffffff;
+            padding: 36px;
+            border-radius: var(--radius);
+        }
+
+        .contact-info-card h3 {
+            color: #ffffff;
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .contact-info-card p {
+            color: #cbd5e1;
+            margin-bottom: 28px;
+            font-size: 0.95rem;
+        }
+
+        .contact-detail {
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95rem;
+        }
+
+        .contact-detail strong {
+            color: var(--color-gold);
+            min-width: 75px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .social-btn:hover {
+            background-color: var(--color-gold);
+            color: var(--color-navy);
+        }
+
+        .contact-form {
+            background-color: var(--color-bg);
+            padding: 36px;
+            border-radius: var(--radius);
+            border: 1px solid var(--color-border);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--color-navy);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-navy);
+            box-shadow: 0 0 0 3px rgba(15, 23, 42, 0.1);
+        }
+
+        .form-status {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #15803d;
+            display: none;
+        }
+
+        footer {
+            background-color: var(--color-navy);
+            color: #94a3b8;
+            text-align: center;
+            padding: 28px 24px;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--color-gold);
+        }
+
+        footer span {
+            color: var(--color-gold);
+        }
+
+        /* ==========================================
+           10. Responsive (Tablet & Mobile)
+           ========================================== */
+        @media (max-width: 992px) {
+            .projects-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 72px;
+                left: 0;
+                width: 100%;
+                background-color: #ffffff;
+                flex-direction: column;
+                gap: 0;
+                border-bottom: 1px solid var(--color-border);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li a {
+                display: block;
+                padding: 16px 24px;
+                border-top: 1px solid #f1f5f9;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-info-list {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 72px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         1. Navbar ด้านบน
+         ========================================== -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#top" class="logo">
+                <!-- เปลี่ยน URL รูปตรงชื่อใน Navbar ได้ที่นี่ -->
+                <img src="WIN_20261223_12_54_49_Pro.jpg" alt="รูปโปรไฟล์ ทัตเทพ เลิศอาภาวุฒิ (ดาต้า)" class="hero-avatar">
+                <span>Data<span style="color: var(--color-navy);">.Portfolio</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="เปิด/ปิดเมนู">☰</button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         2. Hero Section
+         ========================================== -->
+    <section class="hero" id="top">
+        <div class="container">
+            <!-- รูปโปรไฟล์ใหญ่ด้านบน -->
+            <img src="WIN_20261223_12_54_49_Pro.jpg" alt="รูปโปรไฟล์ ทัตเทพ เลิศอาภาวุฒิ (ดาต้า)" class="hero-avatar">
+            <div class="hero-badge">Portfolio ของดาต้า</div>
+
+            <!-- แถวชื่อใหญ่ที่มีรูปวงกลมอยู่ข้างหน้าชื่อ -->
+            <div class="hero-name-row">
+                <!-- เปลี่ยน URL รูปตรงชื่อใหญ่ได้ที่นี่ -->
+                <img src="WIN_20261223_12_54_49_Pro.jpg" alt="รูปโปรไฟล์ ทัตเทพ เลิศอาภาวุฒิ (ดาต้า)" class="hero-avatar">
+                <h1>ทัตเทพ เลิศอาภาวุฒิ <span>(ดาต้า)</span></h1>
+            </div>
+
+            <p class="hero-subtitle">
+                ไม่ว่าปัญหานั้นจะยากขนาดไหน ผมจะต้องผ่านมันไปให้ได้
+            </p>
+
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-gold">ดูผลงานทั้งหมด</a>
+                <a href="#contact" class="btn btn-outline" download="CV-Tatthep-Lertaphawut-Data.pdf">ดาวน์โหลด CV</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         3. About & Skills Section
+         ========================================== -->
+    <section id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>เกี่ยวกับฉัน & ทักษะ</h2>
+                <p>ทำความรู้จักประวัติสั้น ๆ และทักษะหลักของผม</p>
+            </div>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>สวัสดีครับ ผมนายทัตเทพ</h3>
+                    <p>
+                        พื้นที่สำหรับเล่าประวัติส่วนตัวโดยย่อ จุดเด่น หรือแนวคิดในการทำงานของ ทัตเทพ เลิศอาภาวุฒิ
+                    </p>
+                    <p>
+                        ผมมีความต้องการในเป็นผู้ดูแลเครื่อง Server ของ Network
+                    </p>
+
+                    <ul class="about-info-list">
+                        <li><strong>ชื่อ-สกุล:</strong> ทัตเทพ เลิศอาภาวุฒิ</li>
+                        <li><strong>ชื่อเล่น:</strong> ดาต้า</li>
+                        <li><strong>สถานศึกษา:</strong> วิทยาลัยเทคโนโลยีพายัพและบริหารธุรกิจ</li>
+                        <li><strong>ที่อยู่:</strong> ประเทศไทย</li>
+                    </ul>
+                </div>
+
+                <div class="skills-card">
+                    <h3>ทักษะหลัก (Core Skills)</h3>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Skill 1 การซ่อมคอมพิวเตอร์</span>
+                            <span>90%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 90%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Skill 2 การเขียนโปรแกรมภาษา C</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 80%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Skill 3 การเขียนโปรแกรมภาษา Python</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 85%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-header">
+                            <span>Skill 4 การเขียน HTML และ CSS</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 75%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="skill-badges">
+                        <span class="badge">Figma</span>
+                        <span class="badge">VS Code</span>
+                        <span class="badge">Git</span>
+                        <span class="badge">Responsive Design</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. Projects Grid (6 ชิ้น)
+         ========================================== -->
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>ผลงานของดาต้า (Projects)</h2>
+                <p>รวมโปรเจกต์ที่คัดสรรมาแสดงพร้อมเครื่องมือที่ใช้</p>
+            </div>
+
+            <div class="projects-grid">
+                <article class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://placehold.co/600x380/0f172a/d4af37?text=Data+Project+01" alt="ผลงานชิ้นที่ 1">
+                    </div>
+                    <div class="project-body">
+                        <h3>ชื่อโปรเจกต์ที่ 1</h3>
+                        <p>คำอธิบายสั้น ๆ เกี่ยวกับเป้าหมายของโปรเจกต์ บทบาทหน้าที่ และผลลัพธ์ที่ได้</p>
+                        <div class="project-tags">
+                            <span class="tag">HTML5</span>
+                            <span class="tag">CSS3</span>
+                            <span class="tag">JavaScript</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://placehold.co/600x380/1e293b/ffffff?text=Data+Project+02" alt="ผลงานชิ้นที่ 2">
+                    </div>
+                    <div class="project-body">
+                        <h3>ชื่อโปรเจกต์ที่ 2</h3>
+                        <p>คำอธิบายสั้น ๆ เกี่ยวกับเป้าหมายของโปรเจกต์ บทบาทหน้าที่ และผลลัพธ์ที่ได้</p>
+                        <div class="project-tags">
+                            <span class="tag">Figma</span>
+                            <span class="tag">UI/UX</span>
+                            <span class="tag">Prototype</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://placehold.co/600x380/0f172a/ffffff?text=Data+Project+03" alt="ผลงานชิ้นที่ 3">
+                    </div>
+                    <div class="project-body">
+                        <h3>ชื่อโปรเจกต์ที่ 3</h3>
+                        <p>คำอธิบายสั้น ๆ เกี่ยวกับเป้าหมายของโปรเจกต์ บทบาทหน้าที่ และผลลัพธ์ที่ได้</p>
+                        <div class="project-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Tailwind</span>
+                            <span class="tag">API</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://placehold.co/600x380/1e293b/d4af37?text=Data+Project+04" alt="ผลงานชิ้นที่ 4">
+                    </div>
+                    <div class="project-body">
+                        <h3>ชื่อโปรเจกต์ที่ 4</h3>
+                        <p>คำอธิบายสั้น ๆ เกี่ยวกับเป้าหมายของโปรเจกต์ บทบาทหน้าที่ และผลลัพธ์ที่ได้</p>
+                        <div class="project-tags">
+                            <span class="tag">Node.js</span>
+                            <span class="tag">Database</span>
+                            <span class="tag">Backend</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://placehold.co/600x380/0f172a/d4af37?text=Data+Project+05" alt="ผลงานชิ้นที่ 5">
+                    </div>
+                    <div class="project-body">
+                        <h3>ชื่อโปรเจกต์ที่ 5</h3>
+                        <p>คำอธิบายสั้น ๆ เกี่ยวกับเป้าหมายของโปรเจกต์ บทบาทหน้าที่ และผลลัพธ์ที่ได้</p>
+                        <div class="project-tags">
+                            <span class="tag">Branding</span>
+                            <span class="tag">Illustrator</span>
+                            <span class="tag">Design</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-image-wrap">
+                        <img src="https://placehold.co/600x380/1e293b/ffffff?text=Data+Project+06" alt="ผลงานชิ้นที่ 6">
+                    </div>
+                    <div class="project-body">
+                        <h3>ชื่อโปรเจกต์ที่ 6</h3>
+                        <p>คำอธิบายสั้น ๆ เกี่ยวกับเป้าหมายของโปรเจกต์ บทบาทหน้าที่ และผลลัพธ์ที่ได้</p>
+                        <div class="project-tags">
+                            <span class="tag">Responsive</span>
+                            <span class="tag">Performance</span>
+                            <span class="tag">Web</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. Experience / Education Timeline
+         ========================================== -->
+    <section id="experience">
+        <div class="container">
+            <div class="section-header">
+                <h2>การศึกษา & ประสบการณ์</h2>
+                <p>เส้นทางการเรียนรู้และประสบการณ์การทำงานของดาต้า</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2025 - ปัจจุบัน</span>
+                    <h3>ตำแหน่งงาน หรือ สาขาที่ศึกษา</h3>
+                    <div class="timeline-org">ชื่อบริษัท หรือ สถานศึกษา</div>
+                    <p>รายละเอียดหน้าที่ความรับผิดชอบ โครงการที่ได้ร่วมทำ หรือความรู้หลักที่ได้รับในช่วงเวลานี้</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2023 - 2025</span>
+                    <h3>ประสบการณ์ก่อนหน้า / กิจกรรมสำคัญ</h3>
+                    <div class="timeline-org">ชื่อองค์กร หรือ โครงการ</div>
+                    <p>รายละเอียดโดยย่อเกี่ยวกับสิ่งที่ได้ลงมือทำและผลลัพธ์ที่เกิดขึ้น</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <span class="timeline-date">2020 - 2023</span>
+                    <h3>ระดับการศึกษาก่อนหน้า</h3>
+                    <div class="timeline-org">ชื่อสถาบันการศึกษา</div>
+                    <p>ข้อมูลแผนการเรียนหรือกิจกรรมเด่นระหว่างการศึกษา</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. Contact & Footer
+         ========================================== -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>ติดต่อดาต้า (Contact)</h2>
+                <p>หากสนใจร่วมงานหรือสอบถามข้อมูลเพิ่มเติม สามารถติดต่อได้ผ่านช่องทางด้านล่าง</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info-card">
+                    <h3>ช่องทางการติดต่อ</h3>
+                    <p>ยินดีพูดคุยเกี่ยวกับโปรเจกต์ใหม่ โอกาสในการร่วมงาน หรือการแลกเปลี่ยนความรู้ครับ</p>
+
+                    <div class="contact-detail">
+                        <strong>อีเมล:</strong>
+                        <span>data.contact@example.com</span>
+                    </div>
+                    <div class="contact-detail">
+                        <strong>สถานที่:</strong>
+                        <span>ประเทศไทย</span>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="#" target="_blank" rel="noopener" class="social-btn">LinkedIn</a>
+                        <a href="#" target="_blank" rel="noopener" class="social-btn">GitHub</a>
+                        <a href="mailto:data.contact@example.com" class="social-btn">ส่งอีเมล</a>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">ชื่อ - นามสกุล</label>
+                        <input type="text" id="name" name="name" placeholder="กรอกชื่อของคุณ" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">อีเมลติดต่อกลับ</label>
+                        <input type="email" id="email" name="email" placeholder="example@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">ข้อความ</label>
+                        <textarea id="message" name="message" rows="4" placeholder="พิมพ์รายละเอียดที่ต้องการติดต่อ..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">ส่งข้อความ</button>
+                    <p class="form-status" id="formStatus">✓ ส่งข้อความเรียบร้อยแล้ว! (ตัวอย่างการจำลองการส่งฟอร์ม)</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 <span>ทัตเทพ เลิศอาภาวุฒิ (ดาต้า)</span> | Built with HTML5 & CSS3</p>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formStatus.style.display = 'block';
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
